@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -27,6 +28,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
@@ -38,10 +43,7 @@ jobs:
       - name: Build production bundle
         run: npm run build
         env:
-          VITE_BASE_PATH: ./
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

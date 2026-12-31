@@ -5,9 +5,12 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
-  const base =
+  const rawBase =
     process.env.VITE_BASE_PATH ||
     (process.env.VERCEL ? '/' : process.env.GITHUB_ACTIONS ? './' : '/');
+  const trimmedBase = rawBase.replace(/\/+$/, '');
+  const base =
+    rawBase === './' ? './' : trimmedBase === '' ? '/' : `${trimmedBase}/`;
 
   return {
     base,
