@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ScrollReveal } from './ScrollReveal';
 import { TECH_STACK, TechItem, TechLogo } from './TechLogos';
 
 type FilterTab = 'All' | TechItem['category'];
@@ -14,6 +15,7 @@ export function TechStackSection() {
   return (
     <section id="stack" className="relative z-10 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
+        <ScrollReveal variant="up">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-medium text-cyan-300">02. Technical Toolkit</p>
@@ -56,14 +58,14 @@ export function TechStackSection() {
             })}
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Gridded hover-animated cyan dark themed SVG logo grid */}
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {filtered.map((tech, idx) => (
+            <ScrollReveal key={tech.id} variant="zoom" delay={(idx % 4) * 55}>
             <div
-              key={tech.id}
-              style={{ animationDelay: `${idx * 35}ms` }}
-              className="spotlight-card animate-subtle-rise group relative overflow-hidden rounded-2xl border border-[#13365a] bg-[#061426]/80 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-cyan-400/55 hover:bg-[#0a233f]/90"
+              className="spotlight-card group relative h-full overflow-hidden rounded-2xl border border-[#13365a] bg-[#061426]/80 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-cyan-400/55 hover:bg-[#0a233f]/90"
             >
               {/* Subtle top sheen on hover */}
               <div
@@ -95,6 +97,7 @@ export function TechStackSection() {
                 {tech.category}
               </p>
             </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

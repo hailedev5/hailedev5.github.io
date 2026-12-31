@@ -272,7 +272,7 @@ export function Navbar({
             onClick={() => setMenuOpen(false)}
             className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-cyan-400 to-sky-400 px-4 py-2 text-sm font-semibold text-[#020d1a] transition-colors hover:from-cyan-300 hover:to-sky-300"
           >
-            Start Project (from 1,000 ETB)
+            Start Project (from 3,000 ETB)
           </a>
         </nav>
       </div>

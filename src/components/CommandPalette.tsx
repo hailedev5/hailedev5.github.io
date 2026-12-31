@@ -56,7 +56,7 @@ export function CommandPalette({ open, onClose, onNotify }: CommandPaletteProps)
       { id: 'nav-stack', label: 'Languages & Tech Stack', group: 'Navigate', hint: '#stack', icon: Code2, onSelect: () => jump('#stack') },
       { id: 'nav-projects', label: 'GitHub Projects (hailedev5)', group: 'Navigate', hint: '#projects', icon: FolderGit2, onSelect: () => jump('#projects') },
       { id: 'nav-certs', label: 'Verified Certificates', group: 'Navigate', hint: '#certificates', icon: Award, onSelect: () => jump('#certificates') },
-      { id: 'nav-services', label: 'Development Pricing (1,000 ETB+)', group: 'Navigate', hint: '#services', icon: Briefcase, onSelect: () => jump('#services') },
+      { id: 'nav-services', label: 'Development Pricing (3,000 ETB+)', group: 'Navigate', hint: '#services', icon: Briefcase, onSelect: () => jump('#services') },
       { id: 'nav-contact', label: 'Contact & Project Estimator', group: 'Navigate', hint: '#contact', icon: Mail, onSelect: () => jump('#contact') },
       { id: 'act-email', label: 'Copy Email Address', group: 'Quick Actions', hint: 'hailedev5@gmail.com', icon: Copy, onSelect: () => copy('hailedev5@gmail.com', 'Email') },
       { id: 'act-phone', label: 'Copy Phone Number', group: 'Quick Actions', hint: '+251955167878', icon: Phone, onSelect: () => copy('+251955167878', 'Phone number') },

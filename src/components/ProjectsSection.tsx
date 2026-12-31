@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ContactLogo } from './ContactLogos';
+import { ScrollReveal } from './ScrollReveal';
 
 export interface GitHubRepo {
   id: number;
@@ -150,43 +151,45 @@ export function ProjectsSection({ onRepoCountChange }: ProjectsSectionProps) {
   return (
     <section id="projects" className="relative z-10 border-t border-[#13365a]/60 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-medium text-cyan-300">03. Live GitHub Showcase</p>
-            <h2
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f0faff] sm:text-4xl"
-              style={{ textWrap: 'balance' }}
-            >
-              Best Projects from github.com/hailedev5
-            </h2>
-            <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-[#95b9cb] sm:text-base">
-              Pulled live from my public GitHub repositories and ranked by impact, stars, live
-              deployments, and recent activity.
-            </p>
-          </div>
+        <ScrollReveal variant="up">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-sm font-medium text-cyan-300">03. Live GitHub Showcase</p>
+              <h2
+                className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f0faff] sm:text-4xl"
+                style={{ textWrap: 'balance' }}
+              >
+                Best Projects from github.com/hailedev5
+              </h2>
+              <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-[#95b9cb] sm:text-base">
+                Pulled live from my public GitHub repositories and ranked by impact, stars, live
+                deployments, and recent activity.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={fetchRepos}
-              disabled={loading}
-              className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg border border-[#194875] bg-[#06172c] px-3.5 py-2 text-xs font-medium text-[#cbe8f5] transition-colors hover:border-cyan-400/60 hover:text-cyan-200 disabled:opacity-60"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-              Refresh
-            </button>
-            <a
-              href={`https://github.com/${GITHUB_USER}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#0b2644] px-4 py-2 text-xs font-medium text-cyan-200 transition-colors hover:bg-[#10365c]"
-            >
-              <ContactLogo type="github" className="h-4 w-4" />
-              Visit GitHub
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={fetchRepos}
+                disabled={loading}
+                className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg border border-[#194875] bg-[#06172c] px-3.5 py-2 text-xs font-medium text-[#cbe8f5] transition-colors hover:border-cyan-400/60 hover:text-cyan-200 disabled:opacity-60"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                Refresh
+              </button>
+              <a
+                href={`https://github.com/${GITHUB_USER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sheen inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg bg-[#0b2644] px-4 py-2 text-xs font-medium text-cyan-200 transition-colors hover:bg-[#10365c]"
+              >
+                <ContactLogo type="github" className="h-4 w-4" />
+                Visit GitHub
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Filters & sorting bar */}
         {!loading && !error && repos.length > 0 && (
@@ -263,59 +266,63 @@ export function ProjectsSection({ onRepoCountChange }: ProjectsSectionProps) {
 
         {/* Error / rate-limit fallback (honest — never fakes repos) */}
         {!loading && error && (
-          <div className="mt-8 rounded-2xl border border-[#1a4d7c] bg-[#061529]/85 p-8 text-center">
-            <p className="font-display text-lg font-semibold text-[#eaf8fe]">
-              Live GitHub Sync Paused
-            </p>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#96b9cc]">
-              {error}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={`https://github.com/${GITHUB_USER}?tab=repositories`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-cyan-400 px-5 py-2 text-sm font-semibold text-[#020d1a] transition-colors hover:bg-cyan-300"
-              >
-                Browse github.com/hailedev5
-                <ExternalLink className="h-4 w-4" />
-              </a>
-              <a
-                href="https://hailedev5.github.io"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#194875] px-5 py-2 text-sm font-medium text-[#d2edf8] transition-colors hover:border-cyan-400/60"
-              >
-                Open Live Site
-              </a>
-              <button
-                type="button"
-                onClick={fetchRepos}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#194875] px-5 py-2 text-sm font-medium text-cyan-300 transition-colors hover:border-cyan-400/60"
-              >
-                Try Again
-              </button>
+          <ScrollReveal variant="zoom">
+            <div className="mt-8 rounded-2xl border border-[#1a4d7c] bg-[#061529]/85 p-8 text-center">
+              <p className="font-display text-lg font-semibold text-[#eaf8fe]">
+                Live GitHub Sync Paused
+              </p>
+              <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#96b9cc]">
+                {error}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`https://github.com/${GITHUB_USER}?tab=repositories`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sheen inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-cyan-400 px-5 py-2 text-sm font-semibold text-[#020d1a] transition-colors hover:bg-cyan-300"
+                >
+                  Browse github.com/hailedev5
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://hailedev5.github.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#194875] px-5 py-2 text-sm font-medium text-[#d2edf8] transition-colors hover:border-cyan-400/60"
+                >
+                  Open Live Site
+                </a>
+                <button
+                  type="button"
+                  onClick={fetchRepos}
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#194875] px-5 py-2 text-sm font-medium text-cyan-300 transition-colors hover:border-cyan-400/60"
+                >
+                  Try Again
+                </button>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         )}
 
         {/* Live Repositories Bento Grid */}
         {!loading && !error && displayedRepos.length === 0 && (
-          <div className="mt-8 rounded-2xl border border-[#13365a] bg-[#061426]/80 p-8 text-center">
-            <p className="text-sm text-[#95b9cb]">
-              No repositories match the selected filter.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setLanguageFilter('All');
-                setSearchQuery('');
-              }}
-              className="mt-3 text-sm font-medium text-cyan-300 hover:underline"
-            >
-              Show all repositories
-            </button>
-          </div>
+          <ScrollReveal variant="zoom">
+            <div className="mt-8 rounded-2xl border border-[#13365a] bg-[#061426]/80 p-8 text-center">
+              <p className="text-sm text-[#95b9cb]">
+                No repositories match the selected filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setLanguageFilter('All');
+                  setSearchQuery('');
+                }}
+                className="mt-3 text-sm font-medium text-cyan-300 hover:underline"
+              >
+                Show all repositories
+              </button>
+            </div>
+          </ScrollReveal>
         )}
 
         {!loading && !error && displayedRepos.length > 0 && (
@@ -323,84 +330,88 @@ export function ProjectsSection({ onRepoCountChange }: ProjectsSectionProps) {
             {displayedRepos.slice(0, 9).map((repo, idx) => {
               const isLead = idx === 0 && displayedRepos.length >= 4;
               return (
-                <article
+                <ScrollReveal
                   key={repo.id}
-                  onClick={() => setSelectedRepo(repo)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedRepo(repo);
-                    }
-                  }}
-                  className={`spotlight-card group flex flex-col justify-between rounded-2xl border border-[#13365a] bg-[#061426]/82 p-6 text-left backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-cyan-400/55 hover:bg-[#09213b]/92 ${
-                    isLead ? 'md:col-span-2' : ''
-                  }`}
+                  variant={isLead ? 'left' : 'zoom'}
+                  delay={(idx % 3) * 65}
+                  className={isLead ? 'md:col-span-2' : ''}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 text-xs text-[#83a9bd]">
-                      <div className="flex min-w-0 items-center gap-2 truncate">
-                        <span>{repo.language || 'Code'}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">Updated {formatDate(repo.updated_at)}</span>
+                  <article
+                    onClick={() => setSelectedRepo(repo)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedRepo(repo);
+                      }
+                    }}
+                    className="spotlight-card group flex h-full flex-col justify-between rounded-2xl border border-[#13365a] bg-[#061426]/82 p-6 text-left backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-cyan-400/55 hover:bg-[#09213b]/92"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3 text-xs text-[#83a9bd]">
+                        <div className="flex min-w-0 items-center gap-2 truncate">
+                          <span>{repo.language || 'Code'}</span>
+                          <span aria-hidden="true">·</span>
+                          <span className="tabular-nums">Updated {formatDate(repo.updated_at)}</span>
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#5d879d] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300" />
                       </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#5d879d] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300" />
+
+                      <h3
+                        className={`mt-3 font-display font-semibold tracking-tight text-[#edf9fe] transition-colors group-hover:text-cyan-200 ${
+                          isLead ? 'text-2xl' : 'text-lg'
+                        }`}
+                      >
+                        {formatRepoTitle(repo.name)}
+                      </h3>
+
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#97bbcd]">
+                        {repo.description || 'Public repository authored by Hailemariam Tesfaye on GitHub.'}
+                      </p>
                     </div>
 
-                    <h3
-                      className={`mt-3 font-display font-semibold tracking-tight text-[#edf9fe] transition-colors group-hover:text-cyan-200 ${
-                        isLead ? 'text-2xl' : 'text-lg'
-                      }`}
-                    >
-                      {formatRepoTitle(repo.name)}
-                    </h3>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#102e4d] pt-4 text-xs text-[#88aec1]">
+                      <div className="flex items-center gap-4 tabular-nums">
+                        <span className="inline-flex items-center gap-1">
+                          <Star className="h-3.5 w-3.5 text-cyan-400" />
+                          {repo.stargazers_count}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <GitFork className="h-3.5 w-3.5 text-[#5c8fa8]" />
+                          {repo.forks_count}
+                        </span>
+                      </div>
 
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#97bbcd]">
-                      {repo.description || 'Public repository authored by Hailemariam Tesfaye on GitHub.'}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#102e4d] pt-4 text-xs text-[#88aec1]">
-                    <div className="flex items-center gap-4 tabular-nums">
-                      <span className="inline-flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5 text-cyan-400" />
-                        {repo.stargazers_count}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <GitFork className="h-3.5 w-3.5 text-[#5c8fa8]" />
-                        {repo.forks_count}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      {repo.homepage && (
+                      <div className="flex items-center gap-3">
+                        {repo.homepage && (
+                          <a
+                            href={
+                              repo.homepage.startsWith('http')
+                                ? repo.homepage
+                                : `https://${repo.homepage}`
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="font-medium text-cyan-300 transition-colors hover:text-cyan-200 hover:underline"
+                          >
+                            Live Demo
+                          </a>
+                        )}
                         <a
-                          href={
-                            repo.homepage.startsWith('http')
-                              ? repo.homepage
-                              : `https://${repo.homepage}`
-                          }
+                          href={repo.html_url}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="font-medium text-cyan-300 transition-colors hover:text-cyan-200 hover:underline"
+                          className="font-medium text-[#cfeaf6] transition-colors hover:text-cyan-300 hover:underline"
                         >
-                          Live Demo
+                          Source
                         </a>
-                      )}
-                      <a
-                        href={repo.html_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="font-medium text-[#cfeaf6] transition-colors hover:text-cyan-300 hover:underline"
-                      >
-                        Source
-                      </a>
+                      </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </ScrollReveal>
               );
             })}
           </div>

@@ -42,234 +42,384 @@
   }
 }
 
-/* Cyan fire cursor override for every cursor type on desktop fine-pointer devices */
+/* True 0ms Hardware Cyan Fireball Cursor (default, pointer, text & all elements) */
 @media (pointer: fine) {
-  html,
-  body,
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [role="button"],
-  [role="tab"],
-  [role="link"],
-  * {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='%230ea5e9' fill-opacity='0.32'/%3E%3Ccircle cx='14' cy='14' r='7.5' fill='%2322d3ee' stroke='%2367e8f9' stroke-width='1.1'/%3E%3Ccircle cx='14' cy='14' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E") 14 14, auto;
+  html:not(.cyan-fire-cursor-off),
+  html:not(.cyan-fire-cursor-off) body,
+  html:not(.cyan-fire-cursor-off) * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='28%25' stop-color='%23a5f3fc'/%3E%3Cstop offset='58%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%230284c7' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3Cpath d='M16 3C20 8 24 12 23 18C22 23 18 26 14 25C10 24 8 19 9 14C10 10 13 8 16 3Z' fill='%2322d3ee' fill-opacity='0.55'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%2322d3ee' stroke='%23ecfeff' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffffff'/%3E%3C/svg%3E") 16 16, auto;
   }
 
-  html.cyan-fire-cursor-active,
-  html.cyan-fire-cursor-active *,
-  html.cyan-fire-cursor-active *::before,
-  html.cyan-fire-cursor-active *::after {
-    cursor: none !important;
+  /* Supercharged larger cyan fireball on pointer (links, buttons, clickable cards) */
+  html:not(.cyan-fire-cursor-off) a,
+  html:not(.cyan-fire-cursor-off) a *,
+  html:not(.cyan-fire-cursor-off) button,
+  html:not(.cyan-fire-cursor-off) button *,
+  html:not(.cyan-fire-cursor-off) select,
+  html:not(.cyan-fire-cursor-off) label[for],
+  html:not(.cyan-fire-cursor-off) [role="button"],
+  html:not(.cyan-fire-cursor-off) [role="button"] *,
+  html:not(.cyan-fire-cursor-off) [role="tab"],
+  html:not(.cyan-fire-cursor-off) [role="link"],
+  html:not(.cyan-fire-cursor-off) input[type="submit"],
+  html:not(.cyan-fire-cursor-off) input[type="button"],
+  html:not(.cyan-fire-cursor-off) input[type="checkbox"],
+  html:not(.cyan-fire-cursor-off) input[type="radio"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='gp' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='30%25' stop-color='%23cffafe'/%3E%3Cstop offset='60%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%230284c7' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15.5' fill='url(%23gp)'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2367e8f9' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='4' r='2.3' fill='%23ecfeff'/%3E%3Ccircle cx='16' cy='28' r='2.3' fill='%23ecfeff'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%2322d3ee' stroke='%23ffffff' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ffffff'/%3E%3C/svg%3E") 16 16, pointer;
+  }
+
+  /* Slim glowing cyan flame caret for text inputs */
+  html:not(.cyan-fire-cursor-off) input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+  html:not(.cyan-fire-cursor-off) textarea,
+  html:not(.cyan-fire-cursor-off) [contenteditable="true"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28' viewBox='0 0 24 28'%3E%3Cdefs%3E%3ClinearGradient id='gt' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='50%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='10' y='3' width='4' height='22' rx='2' fill='%230ea5e9' fill-opacity='0.45'/%3E%3Crect x='10.8' y='4' width='2.4' height='20' rx='1.2' fill='url(%23gt)'/%3E%3Ccircle cx='12' cy='4' r='2.2' fill='%23ecfeff'/%3E%3C/svg%3E") 12 14, text;
   }
 }
 
-/* Zero-lag GPU-composited Cyan Fireball Cursor */
-.fireball-cursor-root {
-  transition: opacity 0.12s ease;
-  contain: layout style size;
-}
-
-.fireball-trail-dot {
+/* Lightweight GPU-only click shockwave ring */
+.fireball-click-ring {
   position: fixed;
-  top: 0;
-  left: 0;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border-radius: 9999px;
+  border: 2px solid #67e8f9;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+  animation: fireball-ring-burst 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fireball-ring-burst {
+  from {
+    transform: scale(0.6);
+    opacity: 0.96;
+  }
+  to {
+    transform: scale(3.9);
+    opacity: 0;
+  }
+}
+
+/* Blazing cyan flash core on fireball launch/click */
+.fireball-impact-core {
+  position: fixed;
   width: 22px;
   height: 22px;
   margin-left: -11px;
   margin-top: -11px;
   border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, #a5f3fc 38%, #06b6d4 72%, rgba(2, 132, 199, 0) 100%);
   pointer-events: none;
-  will-change: transform;
-  background: radial-gradient(
-    circle,
-    rgba(224, 247, 255, 0.92) 0%,
-    rgba(34, 211, 238, 0.78) 38%,
-    rgba(14, 165, 233, 0.35) 68%,
-    rgba(2, 132, 199, 0) 100%
-  );
-  mix-blend-mode: screen;
+  z-index: 9999;
+  will-change: transform, opacity;
+  animation: fireball-core-flash 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.fireball-head {
+@keyframes fireball-core-flash {
+  0% {
+    transform: scale(0.45);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Velocity-directed throwing fireball comet streak */
+.fireball-jet-streak {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
   pointer-events: none;
-  will-change: transform;
-}
-
-.fireball-corona {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  left: -24px;
-  top: -24px;
+  z-index: 9997;
   border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgba(165, 243, 252, 0.75) 0%,
-    rgba(34, 211, 238, 0.45) 36%,
-    rgba(14, 165, 233, 0.18) 66%,
-    transparent 100%
+  transform-origin: center center;
+  margin-left: -12px;
+  margin-top: -4px;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 132, 199, 0) 0%,
+    rgba(6, 182, 212, 0.65) 45%,
+    rgba(165, 243, 252, 0.92) 82%,
+    #ffffff 100%
   );
-  mix-blend-mode: screen;
-  animation: fireball-flicker 0.28s ease-in-out infinite alternate;
-  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.12s ease;
+  will-change: transform, opacity;
+  animation: fireball-jet-fade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.fireball-flame-ring {
-  position: absolute;
+.fireball-jet-hot {
+  margin-top: -5.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 132, 199, 0) 0%,
+    rgba(34, 211, 238, 0.78) 40%,
+    rgba(207, 250, 254, 0.96) 80%,
+    #ffffff 100%
+  );
+}
+
+@keyframes fireball-jet-fade {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)) scaleX(1.05) scaleY(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--tail-x, -16px), var(--tail-y, 0px), 0) rotate(var(--rot, 0deg)) scaleX(0.35) scaleY(0.25);
+    opacity: 0;
+  }
+}
+
+/* Thrown fireball orb projectile launched on click */
+.fireball-thrown-orb {
+  position: fixed;
   width: 26px;
-  height: 26px;
-  left: -13px;
-  top: -13px;
-  border-radius: 50% 50% 42% 58% / 56% 42% 58% 44%;
-  background: radial-gradient(
-    circle at 46% 54%,
-    #ecfeff 0%,
-    #22d3ee 48%,
-    #0284c7 84%,
-    transparent 100%
+  height: 12px;
+  margin-left: -13px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 132, 199, 0) 0%,
+    rgba(6, 182, 212, 0.7) 35%,
+    #67e8f9 75%,
+    #ffffff 100%
   );
-  box-shadow:
-    0 0 12px rgba(34, 211, 238, 0.9),
-    0 0 26px rgba(14, 165, 233, 0.65);
-  animation: fireball-spin 0.95s linear infinite;
-  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.12s ease;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+  animation: fireball-orb-launch 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.fireball-core {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  left: -5.5px;
-  top: -5.5px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #ffffff 0%, #e0f7ff 58%, #22d3ee 100%);
-  box-shadow: 0 0 8px #ffffff, 0 0 14px #22d3ee;
-  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.1s ease;
+@keyframes fireball-orb-launch {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)) scale(0.75);
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(calc(var(--throw-x, 52px) * 0.65), calc(var(--throw-y, 0px) * 0.65), 0)
+      rotate(var(--rot, 0deg)) scale(1.25, 0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--throw-x, 52px), var(--throw-y, 0px), 0)
+      rotate(var(--rot, 0deg)) scale(0.25);
+    opacity: 0;
+  }
 }
 
-.fireball-orbit {
-  position: absolute;
-  width: 38px;
-  height: 38px;
-  left: -19px;
-  top: -19px;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(103, 232, 249, 0.72);
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.38);
-  opacity: 0;
-  transform: scale(0.6);
-  animation: fireball-spin 1.1s linear infinite;
-  transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.fireball-ember {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 9999px;
-  background: #ecfeff;
-  box-shadow: 0 0 8px #22d3ee, 0 0 14px #0ea5e9;
-}
-
-.fireball-ember-1 {
-  top: -2.5px;
-  left: calc(50% - 2.5px);
-}
-
-.fireball-ember-2 {
-  bottom: -2.5px;
-  left: calc(50% - 2.5px);
-}
-
-.fireball-caret {
-  position: absolute;
-  width: 3px;
-  height: 22px;
-  left: -1.5px;
-  top: -11px;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #ecfeff 0%, #22d3ee 55%, #0284c7 100%);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
-  opacity: 0;
-  transition: opacity 0.1s ease;
-}
-
-/* Supercharged bigger fireball on pointer (buttons, links, clickable cards) */
-.fireball-head[data-mode="pointer"] .fireball-corona {
-  transform: scale(1.38);
-}
-
-.fireball-head[data-mode="pointer"] .fireball-flame-ring {
-  transform: scale(1.24);
-  box-shadow:
-    0 0 16px rgba(103, 232, 249, 1),
-    0 0 34px rgba(14, 165, 233, 0.8);
-}
-
-.fireball-head[data-mode="pointer"] .fireball-core {
-  transform: scale(1.18);
-}
-
-.fireball-head[data-mode="pointer"] .fireball-orbit {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Compact burning cyan caret on text inputs */
-.fireball-head[data-mode="text"] .fireball-flame-ring,
-.fireball-head[data-mode="text"] .fireball-core,
-.fireball-head[data-mode="text"] .fireball-orbit {
-  opacity: 0;
-}
-
-.fireball-head[data-mode="text"] .fireball-corona {
-  transform: scale(0.55);
-  opacity: 0.7;
-}
-
-.fireball-head[data-mode="text"] .fireball-caret {
-  opacity: 1;
-}
-
-/* Click compression punch */
-.fireball-head[data-pressed="true"] .fireball-flame-ring,
-.fireball-head[data-pressed="true"] .fireball-core {
-  transform: scale(0.76);
-}
-
-.fireball-burst-spark {
+/* Lightweight animated rising cyan fire embers behind hardware fireball cursor */
+.fire-ember-particle {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
+  pointer-events: none;
+  z-index: 9998;
+  border-radius: 9999px;
   margin-left: -3px;
   margin-top: -3px;
-  border-radius: 9999px;
-  pointer-events: none;
-  background: radial-gradient(circle, #ffffff 0%, #22d3ee 60%, transparent 100%);
-  box-shadow: 0 0 8px #22d3ee;
-  opacity: 1;
+  background: radial-gradient(circle, #ecfeff 0%, #22d3ee 48%, rgba(14, 165, 233, 0) 100%);
   will-change: transform, opacity;
-  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease-out;
+  animation: fire-ember-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes fireball-spin {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
+.fire-ember-hot {
+  background: radial-gradient(circle, #ffffff 0%, #67e8f9 45%, #0284c7 85%, rgba(2, 132, 199, 0) 100%);
 }
 
-@keyframes fireball-flicker {
-  from { opacity: 0.78; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1.06); }
+@keyframes fire-ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), var(--dy, -22px), 0) scale(0.15);
+    opacity: 0;
+  }
+}
+
+/* Subtle authentic logo animations (compositor-only: transform + opacity) */
+@keyframes logo-float-gentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3px, 0); }
+}
+
+@keyframes logo-tilt-bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(0, -2.5px, 0) rotate(-3deg); }
+  75% { transform: translate3d(0, 1.5px, 0) rotate(3deg); }
+}
+
+@keyframes logo-wave-breeze {
+  0%, 100% { transform: translate3d(0, 0, 0) skewX(0deg); }
+  50% { transform: translate3d(2px, -1.5px, 0) skewX(-4deg); }
+}
+
+@keyframes logo-atom-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logo-soft-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+@keyframes logo-ring-wobble {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(-9deg); }
+  90% { transform: rotate(9deg); }
+  94% { transform: rotate(-6deg); }
+  98% { transform: rotate(5deg); }
+}
+
+@keyframes logo-plane-glide {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(2px, -2px, 0) scale(1.04); }
+}
+
+@keyframes logo-broadcast-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes logo-emblem-breath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+.logo-anim-float {
+  animation: logo-float-gentle 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-anim-tilt {
+  animation: logo-tilt-bob 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-anim-wave {
+  animation: logo-wave-breeze 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-anim-atom {
+  animation: logo-atom-spin 12s linear infinite;
+  will-change: transform;
+}
+
+.logo-anim-pulse {
+  animation: logo-soft-pulse 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.logo-anim-ring {
+  animation: logo-ring-wobble 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-anim-glide {
+  animation: logo-plane-glide 3.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-anim-broadcast {
+  animation: logo-broadcast-beat 2.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-anim-emblem {
+  animation: logo-emblem-breath 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Infinite IntersectionObserver ScrollReveal system (compositor-only) */
+.scroll-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-up {
+  transform: translate3d(0, 30px, 0) scale(0.985);
+}
+
+.scroll-reveal-down {
+  transform: translate3d(0, -30px, 0) scale(0.985);
+}
+
+.scroll-reveal-left {
+  transform: translate3d(-34px, 0, 0) scale(0.985);
+}
+
+.scroll-reveal-right {
+  transform: translate3d(34px, 0, 0) scale(0.985);
+}
+
+.scroll-reveal-zoom {
+  transform: scale(0.93);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Modern floating cyan-blue aurora orbs for deep ambient motion */
+@keyframes aurora-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.12);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-5vw, -6vh, 0) scale(0.94);
+  }
+}
+
+.aurora-orb-a {
+  animation: aurora-drift-a 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aurora-orb-b {
+  animation: aurora-drift-b 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Button sheen sweep on hover */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
 }
 
 /* Custom subtle scrollbars */
@@ -416,8 +566,8 @@
   opacity: 0;
   transition: opacity 0.25s ease;
   background: radial-gradient(
-    260px circle at 50% 0%,
-    rgba(34, 211, 238, 0.12),
+    280px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(34, 211, 238, 0.16),
     transparent 70%
   );
 }
@@ -431,6 +581,12 @@
     scroll-behavior: auto;
   }
 
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   .animate-caret,
   .animate-logo-draw,
   .animate-subtle-rise,
@@ -439,6 +595,21 @@
   .animate-orbit-reverse,
   .animate-ring-glow,
   .animate-code-scan,
+  .aurora-orb-a,
+  .aurora-orb-b,
+  .fire-ember-particle,
+  .fireball-jet-streak,
+  .fireball-thrown-orb,
+  .fireball-impact-core,
+  .logo-anim-float,
+  .logo-anim-tilt,
+  .logo-anim-wave,
+  .logo-anim-atom,
+  .logo-anim-pulse,
+  .logo-anim-ring,
+  .logo-anim-glide,
+  .logo-anim-broadcast,
+  .logo-anim-emblem,
   .skeleton-shimmer::after {
     animation: none !important;
   }

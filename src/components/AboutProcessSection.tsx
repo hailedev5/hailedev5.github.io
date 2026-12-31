@@ -1,6 +1,8 @@
 import { Cpu, Layers, Rocket, ShieldCheck } from 'lucide-react';
 import { getCurrentAge } from '../utils/age';
+import { InteractiveTerminal } from './InteractiveTerminal';
 import { AddisLocalClock } from './ModernWidgets';
+import { ScrollReveal } from './ScrollReveal';
 
 const WORKFLOW_STEPS = [
   {
@@ -55,7 +57,7 @@ export function AboutProcessSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Story & Engineering Principles */}
-          <div className="lg:col-span-5">
+          <ScrollReveal variant="left" className="lg:col-span-5">
             <p className="text-sm font-medium text-cyan-300">01. About &amp; Journey</p>
             <h2
               className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f0faff] sm:text-4xl"
@@ -94,50 +96,41 @@ export function AboutProcessSection() {
             </div>
 
             <AddisLocalClock />
-          </div>
+          </ScrollReveal>
 
-          {/* Right: Modern 2x2 How I Build Bento Grid */}
-          <div className="lg:col-span-7">
+          {/* Right: Modern 2x2 How I Build Bento Grid + Interactive Terminal */}
+          <div className="space-y-4 lg:col-span-7">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {WORKFLOW_STEPS.map((step) => {
+              {WORKFLOW_STEPS.map((step, idx) => {
                 const Icon = step.icon;
                 return (
-                  <div
-                    key={step.index}
-                    className="spotlight-card group rounded-2xl border border-[#13365a] bg-[#061426]/85 p-6 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/55"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#164068] bg-[#030b19] text-cyan-300 transition-transform duration-200 group-hover:scale-105 group-hover:border-cyan-400/50">
-                        <Icon className="h-5 w-5" />
+                  <ScrollReveal key={step.index} variant="zoom" delay={idx * 75}>
+                    <div className="spotlight-card group h-full rounded-2xl border border-[#13365a] bg-[#061426]/85 p-6 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/55">
+                      <div className="flex items-center justify-between">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#164068] bg-[#030b19] text-cyan-300 transition-transform duration-200 group-hover:scale-105 group-hover:border-cyan-400/50">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="font-mono text-xs text-[#5d8fb5] transition-colors group-hover:text-cyan-300">
+                          {step.index}
+                        </span>
                       </div>
-                      <span className="font-mono text-xs text-[#5d8fb5] transition-colors group-hover:text-cyan-300">
-                        {step.index}
-                      </span>
-                    </div>
 
-                    <h3 className="mt-5 font-display text-lg font-semibold text-[#f0faff]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#8eb6d6]">
-                      {step.detail}
-                    </p>
-                  </div>
+                      <h3 className="mt-5 font-display text-lg font-semibold text-[#f0faff]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-[#8eb6d6]">
+                        {step.detail}
+                      </p>
+                    </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
 
-            {/* Quiet availability callout line */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#174570] bg-[#051122]/85 px-6 py-4 text-xs text-[#a5cbe6]">
-              <span>
-                Available for freelance websites, full-stack web apps, and AI/ML prototypes.
-              </span>
-              <a
-                href="#contact"
-                className="shrink-0 font-semibold text-cyan-300 underline-offset-4 hover:underline"
-              >
-                Start from 1,000 ETB →
-              </a>
-            </div>
+            {/* Interactive Developer Mini-Terminal */}
+            <ScrollReveal variant="up" delay={140}>
+              <InteractiveTerminal />
+            </ScrollReveal>
           </div>
         </div>
       </div>

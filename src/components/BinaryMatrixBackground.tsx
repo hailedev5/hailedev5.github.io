@@ -212,6 +212,19 @@ export function BinaryMatrixBackground({ paused = false }: BinaryMatrixBackgroun
             'radial-gradient(circle at 18% 12%, rgba(0, 198, 255, 0.18) 0%, transparent 45%), radial-gradient(circle at 82% 72%, rgba(14, 165, 233, 0.16) 0%, transparent 48%), linear-gradient(180deg, #030914 0%, #040d1b 55%, #020710 100%)',
         }}
       />
+      {/* Floating modern GPU aurora light orbs */}
+      <div
+        className="aurora-orb-a absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full opacity-35"
+        style={{
+          background: 'radial-gradient(circle, rgba(34, 211, 238, 0.28) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        className="aurora-orb-b absolute -right-28 bottom-10 h-[460px] w-[460px] rounded-full opacity-30"
+        style={{
+          background: 'radial-gradient(circle, rgba(14, 165, 233, 0.3) 0%, transparent 70%)',
+        }}
+      />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       {/* Vignette for razor-sharp foreground text legibility */}
       <div

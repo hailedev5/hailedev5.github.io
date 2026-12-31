@@ -1,216 +1,202 @@
-import { useEffect, useRef } from 'react';
-
-type CursorMode = 'default' | 'pointer' | 'text';
+import { useEffect } from 'react';
 
 interface CyanFireCursorProps {
   enabled?: boolean;
 }
 
-const TRAIL_COUNT = 10;
-
-function detectCursorMode(target: EventTarget | null): CursorMode {
-  if (!(target instanceof Element)) return 'default';
-  if (
-    target.closest(
-      'input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]'
-    )
-  ) {
-    return 'text';
-  }
-  if (
-    target.closest(
-      'a, button, select, [role="button"], [role="tab"], [role="link"], label[for], input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"]'
-    )
-  ) {
-    return 'pointer';
-  }
-  return 'default';
-}
-
+/**
+ * Zero-Lag Throwing Fireball Animated Cursor:
+ * - Keeps the native OS hardware SVG fireball cursor ON (0ms real mouse speed!)
+ * - Computes pointer velocity/angle to launch directional flame jets behind movement
+ *   so it feels like throwing a blazing cyan fireball across the screen
+ * - Fires a glowing core flash + dual shockwave rings + directional spark burst on click
+ * - Updates --mx / --my spotlight coordinates on hovered .spotlight-card elements
+ * Zero rAF loop, zero mix-blend-mode, zero input lag.
+ */
 export function CyanFireCursor({ enabled = true }: CyanFireCursorProps) {
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const headRef = useRef<HTMLDivElement | null>(null);
-  const trailRefs = useRef<Array<HTMLDivElement | null>>([]);
-
   useEffect(() => {
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!enabled || !finePointer || reducedMotion) {
-      document.documentElement.classList.remove('cyan-fire-cursor-active');
-      return;
+    const root = document.documentElement;
+    if (!enabled) {
+      root.classList.add('cyan-fire-cursor-off');
+      return () => {
+        root.classList.remove('cyan-fire-cursor-off');
+      };
     }
 
-    const root = rootRef.current;
-    const head = headRef.current;
-    if (!root || !head) return;
+    root.classList.remove('cyan-fire-cursor-off');
 
-    document.documentElement.classList.add('cyan-fire-cursor-active');
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!finePointer) return;
 
-    let targetX = -100;
-    let targetY = -100;
-    let visible = false;
-    let mode: CursorMode = 'default';
-    let pressed = false;
-    let rafId = 0;
-
-    // Trail positions follow tightly for a fast molten fireball comet tail
-    const trail = Array.from({ length: TRAIL_COUNT }, () => ({ x: -100, y: -100 }));
-
-    const applyHeadState = () => {
-      head.dataset.mode = mode;
-      head.dataset.pressed = pressed ? 'true' : 'false';
+    // Live radial spotlight coordinate tracking for modern cards
+    const onSpotlightMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      const target = event.target instanceof Element ? event.target.closest('.spotlight-card') : null;
+      if (target instanceof HTMLElement) {
+        const rect = target.getBoundingClientRect();
+        target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        target.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      }
     };
 
-    const spawnBurst = (x: number, y: number) => {
-      const count = 8;
-      for (let i = 0; i < count; i++) {
-        const spark = document.createElement('span');
-        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
-        const dist = 20 + Math.random() * 22;
-        const tx = Math.cos(angle) * dist;
-        const ty = Math.sin(angle) * dist - 8;
+    window.addEventListener('pointermove', onSpotlightMove, { passive: true });
 
-        spark.className = 'fireball-burst-spark';
-        spark.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
-        root.appendChild(spark);
+    if (reducedMotion) {
+      return () => {
+        window.removeEventListener('pointermove', onSpotlightMove);
+      };
+    }
 
-        requestAnimationFrame(() => {
-          spark.style.transform = `translate3d(${x + tx}px, ${y + ty}px, 0) scale(0.15)`;
-          spark.style.opacity = '0';
-        });
+    let lastEmitTime = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let hasLast = false;
+    let lastAngleDeg = -35;
 
-        window.setTimeout(() => {
-          spark.remove();
-        }, 280);
+    const spawnFireTrail = (
+      x: number,
+      y: number,
+      dx: number,
+      dy: number,
+      speed: number,
+      isPointer: boolean
+    ) => {
+      const dist = Math.hypot(dx, dy);
+      const angleRad = dist > 1 ? Math.atan2(dy, dx) : (lastAngleDeg * Math.PI) / 180;
+      const angleDeg = (angleRad * 180) / Math.PI;
+      lastAngleDeg = angleDeg;
+
+      // Directional blazing comet streak (trails opposite to throw direction)
+      if (speed > 0.35) {
+        const streak = document.createElement('span');
+        const streakLen = Math.min(isPointer ? 48 : 38, Math.max(14, speed * (isPointer ? 24 : 18)));
+        const tailBack = Math.min(26, speed * 11);
+        streak.className = isPointer ? 'fireball-jet-streak fireball-jet-hot' : 'fireball-jet-streak';
+        streak.style.left = `${x}px`;
+        streak.style.top = `${y}px`;
+        streak.style.width = `${streakLen.toFixed(1)}px`;
+        streak.style.height = isPointer ? '11px' : '8px';
+        streak.style.setProperty('--rot', `${angleDeg.toFixed(1)}deg`);
+        streak.style.setProperty('--tail-x', `${(-Math.cos(angleRad) * tailBack).toFixed(1)}px`);
+        streak.style.setProperty('--tail-y', `${(-Math.sin(angleRad) * tailBack).toFixed(1)}px`);
+        document.body.appendChild(streak);
+        window.setTimeout(() => streak.remove(), 260);
+      }
+
+      // Scattered rising cyan embers flung off the fireball
+      const emberCount = speed > 1.25 || isPointer ? 2 : 1;
+      for (let i = 0; i < emberCount; i++) {
+        const ember = document.createElement('span');
+        const spread = (Math.random() - 0.5) * 1.1;
+        const kick = 12 + Math.random() * (isPointer ? 28 : 20);
+        const oppAngle = angleRad + Math.PI + spread;
+        const driftX = Math.cos(oppAngle) * kick;
+        const driftY = Math.sin(oppAngle) * kick - 8;
+        const size = isPointer ? 6.5 + Math.random() * 5.5 : 4.5 + Math.random() * 5;
+
+        ember.className = isPointer || i === 0 ? 'fire-ember-particle fire-ember-hot' : 'fire-ember-particle';
+        ember.style.left = `${x}px`;
+        ember.style.top = `${y}px`;
+        ember.style.width = `${size.toFixed(1)}px`;
+        ember.style.height = `${size.toFixed(1)}px`;
+        ember.style.setProperty('--dx', `${driftX.toFixed(1)}px`);
+        ember.style.setProperty('--dy', `${driftY.toFixed(1)}px`);
+        document.body.appendChild(ember);
+        window.setTimeout(() => ember.remove(), 400);
       }
     };
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return;
-      targetX = event.clientX;
-      targetY = event.clientY;
-
-      // Update main fireball head IMMEDIATELY on event for zero-lag hardware-fast feel
-      head.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-
-      if (!visible) {
-        visible = true;
-        root.style.opacity = '1';
-        for (let i = 0; i < TRAIL_COUNT; i++) {
-          trail[i].x = targetX;
-          trail[i].y = targetY;
-        }
+      const now = performance.now();
+      if (!hasLast) {
+        hasLast = true;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        lastEmitTime = now;
+        return;
       }
 
-      const nextMode = detectCursorMode(event.target);
-      if (nextMode !== mode) {
-        mode = nextMode;
-        applyHeadState();
-      }
+      const dt = Math.max(8, now - lastEmitTime);
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      const distSq = dx * dx + dy * dy;
+
+      if (dt < 22 && distSq < 40) return;
+
+      const speed = Math.sqrt(distSq) / dt;
+      lastEmitTime = now;
+      lastX = event.clientX;
+      lastY = event.clientY;
+
+      const isPointer =
+        event.target instanceof Element &&
+        Boolean(event.target.closest('a, button, select, [role="button"], [role="tab"]'));
+
+      spawnFireTrail(event.clientX, event.clientY, dx, dy, speed, isPointer);
     };
 
     const onPointerDown = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return;
-      targetX = event.clientX;
-      targetY = event.clientY;
-      head.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-      pressed = true;
-      mode = detectCursorMode(event.target);
-      applyHeadState();
-      spawnBurst(targetX, targetY);
-    };
+      const x = event.clientX;
+      const y = event.clientY;
 
-    const onPointerUp = () => {
-      pressed = false;
-      applyHeadState();
-    };
+      // Blazing impact flash core
+      const core = document.createElement('span');
+      core.className = 'fireball-impact-core';
+      core.style.left = `${x}px`;
+      core.style.top = `${y}px`;
+      document.body.appendChild(core);
+      window.setTimeout(() => core.remove(), 280);
 
-    const onMouseLeave = () => {
-      visible = false;
-      root.style.opacity = '0';
-    };
+      // Dual expanding shockwave rings
+      const ring = document.createElement('span');
+      ring.className = 'fireball-click-ring';
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      document.body.appendChild(ring);
+      window.setTimeout(() => ring.remove(), 360);
 
-    const onMouseEnter = () => {
-      visible = true;
-      root.style.opacity = '1';
-    };
+      // Launched fireball comet burst along current throw angle
+      const launchRad = (lastAngleDeg * Math.PI) / 180;
+      const projectile = document.createElement('span');
+      projectile.className = 'fireball-thrown-orb';
+      projectile.style.left = `${x}px`;
+      projectile.style.top = `${y}px`;
+      projectile.style.setProperty('--rot', `${lastAngleDeg.toFixed(1)}deg`);
+      projectile.style.setProperty('--throw-x', `${(Math.cos(launchRad) * 68).toFixed(1)}px`);
+      projectile.style.setProperty('--throw-y', `${(Math.sin(launchRad) * 68).toFixed(1)}px`);
+      document.body.appendChild(projectile);
+      window.setTimeout(() => projectile.remove(), 340);
 
-    // High-speed GPU transform loop strictly for the lightweight 10-dot flame tail
-    const tick = () => {
-      if (visible) {
-        let prevX = targetX;
-        let prevY = targetY;
-        const followRate = 0.56; // Very snappy fast tail — never sluggish
-
-        for (let i = 0; i < TRAIL_COUNT; i++) {
-          const node = trail[i];
-          node.x += (prevX - node.x) * followRate;
-          node.y += (prevY - node.y) * followRate - 0.55; // Subtle rising heat lift
-          prevX = node.x;
-          prevY = node.y;
-
-          const el = trailRefs.current[i];
-          if (el) {
-            const scale = (1 - i / TRAIL_COUNT) * (mode === 'pointer' ? 1.25 : 1);
-            el.style.transform = `translate3d(${node.x}px, ${node.y}px, 0) scale(${scale.toFixed(3)})`;
-          }
-        }
+      // 8 fast radial blazing fire sparks
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('span');
+        const angle = (i / 8) * Math.PI * 2 + (Math.random() - 0.5) * 0.28;
+        const dist = 26 + Math.random() * 24;
+        spark.className = 'fire-ember-particle fire-ember-hot';
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.width = `${(5.5 + Math.random() * 3.5).toFixed(1)}px`;
+        spark.style.height = `${(5.5 + Math.random() * 3.5).toFixed(1)}px`;
+        spark.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+        spark.style.setProperty('--dy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+        document.body.appendChild(spark);
+        window.setTimeout(() => spark.remove(), 400);
       }
-      rafId = requestAnimationFrame(tick);
     };
 
-    applyHeadState();
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    window.addEventListener('pointerup', onPointerUp, { passive: true });
-    document.addEventListener('mouseleave', onMouseLeave);
-    document.addEventListener('mouseenter', onMouseEnter);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      document.documentElement.classList.remove('cyan-fire-cursor-active');
+      window.removeEventListener('pointermove', onSpotlightMove);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointerup', onPointerUp);
-      document.removeEventListener('mouseleave', onMouseLeave);
-      document.removeEventListener('mouseenter', onMouseEnter);
     };
   }, [enabled]);
 
-  if (!enabled) return null;
-
-  return (
-    <div
-      ref={rootRef}
-      aria-hidden="true"
-      className="fireball-cursor-root pointer-events-none fixed inset-0 z-[9999] overflow-hidden opacity-0"
-    >
-      {/* Ultra-fast GPU-accelerated fireball trail */}
-      {Array.from({ length: TRAIL_COUNT }).map((_, i) => (
-        <div
-          key={i}
-          ref={(el) => {
-            trailRefs.current[i] = el;
-          }}
-          className="fireball-trail-dot"
-          style={{
-            opacity: Number(((1 - i / TRAIL_COUNT) * 0.78).toFixed(2)),
-          }}
-        />
-      ))}
-
-      {/* Zero-lag molten cyan fireball head */}
-      <div ref={headRef} className="fireball-head" data-mode="default" data-pressed="false">
-        <div className="fireball-corona" />
-        <div className="fireball-orbit">
-          <span className="fireball-ember fireball-ember-1" />
-          <span className="fireball-ember fireball-ember-2" />
-        </div>
-        <div className="fireball-flame-ring" />
-        <div className="fireball-core" />
-        <div className="fireball-caret" />
-      </div>
-    </div>
-  );
+  return null;
 }
+

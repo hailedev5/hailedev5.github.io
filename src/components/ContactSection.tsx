@@ -10,6 +10,7 @@ import {
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { ContactIconType, ContactLogo } from './ContactLogos';
 import { SERVICE_PACKAGES } from './ServicesSection';
+import { ScrollReveal } from './ScrollReveal';
 
 interface ContactMethod {
   id: string;
@@ -174,7 +175,7 @@ export function ContactSection({ selectedServiceId, onSelectService }: ContactSe
       return sum + (addon ? addon.priceEtb : 0);
     }, 0);
     const raw = (currentService.basePriceEtb + addonTotal) * currentTimeline.multiplier;
-    return Math.max(1000, Math.round(raw / 50) * 50);
+    return Math.max(3000, Math.round(raw / 50) * 50);
   }, [currentService, selectedAddons, currentTimeline]);
 
   const addonNames = useMemo(
@@ -272,79 +273,83 @@ export function ContactSection({ selectedServiceId, onSelectService }: ContactSe
   return (
     <section id="contact" className="relative z-10 border-t border-[#13365a]/60 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="max-w-2xl">
-          <p className="text-sm font-medium text-cyan-300">06. Connect &amp; Hire</p>
-          <h2
-            className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f0faff] sm:text-4xl"
-            style={{ textWrap: 'balance' }}
-          >
-            Contact Methods &amp; Project Requests
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#95b9cb] sm:text-base">
-            Reach out directly on any platform below, or send a real-time web or app development
-            request starting from 1,000 ETB.
-          </p>
-        </div>
+        <ScrollReveal variant="up">
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium text-cyan-300">06. Connect &amp; Hire</p>
+            <h2
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#f0faff] sm:text-4xl"
+              style={{ textWrap: 'balance' }}
+            >
+              Contact Methods &amp; Project Requests
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#95b9cb] sm:text-base">
+              Reach out directly on any platform below, or send a real-time web or app development
+              request starting from 3,000 ETB.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Multi-theme colored border contact cards with dark cyan real logos */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CONTACT_METHODS.map((method) => {
+          {CONTACT_METHODS.map((method, idx) => {
             const isCopied = copiedId === method.id;
             return (
-              <div
-                key={method.id}
-                className={`group flex flex-col justify-between rounded-2xl border bg-[#061426]/82 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 ${method.borderClass} ${method.hoverBorderClass}`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#164068] bg-[#030b19]">
-                    <ContactLogo type={method.type} className="h-6 w-6" />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(method.id, method.copyValue)}
-                    aria-label={`Copy ${method.label}`}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#153d63] px-2.5 text-[11px] font-medium text-[#8fb4c7] transition-colors hover:border-cyan-400/55 hover:text-cyan-200"
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check className="h-3 w-3 text-cyan-300" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3 w-3" />
-                        Copy
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="mt-4">
-                  <h3 className="font-display text-base font-semibold text-[#eefafe]">
-                    {method.label}
-                  </h3>
-                  <p className="mt-0.5 text-xs text-[#86acc0]">{method.description}</p>
-                </div>
-
-                <a
-                  href={method.href}
-                  target={method.external ? '_blank' : undefined}
-                  rel={method.external ? 'noopener noreferrer' : undefined}
-                  className="mt-4 inline-flex items-center justify-between gap-2 border-t border-[#113050] pt-3 font-mono text-xs text-cyan-300 transition-colors hover:text-cyan-200"
+              <ScrollReveal key={method.id} variant="zoom" delay={(idx % 3) * 60} className="h-full">
+                <div
+                  className={`spotlight-card group flex h-full flex-col justify-between rounded-2xl border bg-[#061426]/82 p-5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 ${method.borderClass} ${method.hoverBorderClass}`}
                 >
-                  <span className="truncate">{method.handle}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#164068] bg-[#030b19]">
+                      <ContactLogo type={method.type} className="h-6 w-6" />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(method.id, method.copyValue)}
+                      aria-label={`Copy ${method.label}`}
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#153d63] px-2.5 text-[11px] font-medium text-[#8fb4c7] transition-colors hover:border-cyan-400/55 hover:text-cyan-200"
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="h-3 w-3 text-cyan-300" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="mt-4">
+                    <h3 className="font-display text-base font-semibold text-[#eefafe]">
+                      {method.label}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#86acc0]">{method.description}</p>
+                  </div>
+
+                  <a
+                    href={method.href}
+                    target={method.external ? '_blank' : undefined}
+                    rel={method.external ? 'noopener noreferrer' : undefined}
+                    className="mt-4 inline-flex items-center justify-between gap-2 border-t border-[#113050] pt-3 font-mono text-xs text-cyan-300 transition-colors hover:text-cyan-200"
+                  >
+                    <span className="truncate">{method.handle}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+              </ScrollReveal>
             );
           })}
         </div>
 
         {/* Contact Form & Real-Time ETB Estimator */}
-        <div
-          id="request-form"
-          className="mt-12 grid grid-cols-1 gap-8 rounded-2xl border border-[#174570] bg-[#061426]/88 p-6 backdrop-blur-sm sm:p-8 lg:grid-cols-12"
-        >
+        <ScrollReveal variant="up" delay={100}>
+          <div
+            id="request-form"
+            className="mt-12 grid grid-cols-1 gap-8 rounded-2xl border border-[#174570] bg-[#061426]/88 p-6 backdrop-blur-sm sm:p-8 lg:grid-cols-12"
+          >
           {/* Left: Interactive Estimator & Brief Form */}
           <form
             name="project-request"
@@ -357,7 +362,7 @@ export function ContactSection({ selectedServiceId, onSelectService }: ContactSe
                 Request a Web or App Build
               </h3>
               <p className="mt-1 text-sm text-[#8fb4c7]">
-                Customize your scope to see a live ETB estimate starting from 1,000 ETB.
+                Customize your scope to see a live ETB estimate starting from 3,000 ETB.
               </p>
             </div>
 
@@ -487,7 +492,7 @@ export function ContactSection({ selectedServiceId, onSelectService }: ContactSe
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cyan-400 px-6 py-2.5 text-sm font-semibold text-[#020d1a] transition-colors hover:bg-cyan-300"
+                className="btn-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-cyan-400 px-6 py-2.5 text-sm font-semibold text-[#020d1a] transition-colors hover:bg-cyan-300"
               >
                 <Send className="h-4 w-4" />
                 Submit Request
@@ -550,7 +555,7 @@ export function ContactSection({ selectedServiceId, onSelectService }: ContactSe
                 <span className="ml-2 text-lg font-semibold text-cyan-300">ETB</span>
               </p>
               <p className="mt-1 text-xs text-[#83a9bd]">
-                Starting rate 1,000 ETB · Final quote confirmed after brief review
+                Starting rate 3,000 ETB · Final quote confirmed after brief review
               </p>
 
               <dl className="mt-6 space-y-3 border-y border-[#13365a] py-5 text-sm">
@@ -640,7 +645,8 @@ export function ContactSection({ selectedServiceId, onSelectService }: ContactSe
               </div>
             )}
           </aside>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

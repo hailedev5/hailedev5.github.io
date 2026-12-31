@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { getCurrentAge } from '../utils/age';
 import { AnimatedCounter } from './AnimatedCounter';
 import { BrandLogo } from './BrandLogo';
+import { ScrollReveal } from './ScrollReveal';
 import { TypingText } from './TypingText';
 
 const ROLES = [
@@ -22,7 +23,7 @@ function buildPythonDictLines(age: number): string[] {
     '    "github": "hailedev5",',
     '    "phone": "+251955167878",',
     '    "projects_shipped": "5+",',
-    '    "starting_rate": "1,000 ETB",',
+    '    "starting_rate": "3,000 ETB",',
     '}',
     '',
     'print(developer["name"])  # Ready to build',
@@ -148,7 +149,7 @@ export function HeroSection({ liveRepoCount }: HeroSectionProps) {
         {/* Split-screen hero */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: Typographic anchor */}
-          <div className="flex flex-col justify-center lg:col-span-6">
+          <ScrollReveal variant="left" className="flex flex-col justify-center lg:col-span-6">
             <p className="text-sm font-medium text-cyan-300/90">
               {age}-year-old software developer
               <span className="mx-2 text-[#2b5870]" aria-hidden="true">
@@ -176,7 +177,7 @@ export function HeroSection({ liveRepoCount }: HeroSectionProps) {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-cyan-400 px-6 py-2.5 text-sm font-semibold text-[#020d1a] transition-all duration-200 hover:bg-cyan-300"
+                className="btn-sheen inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-cyan-400 px-6 py-2.5 text-sm font-semibold text-[#020d1a] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan-300"
               >
                 Explore Projects
                 <ArrowRight className="h-4 w-4" />
@@ -184,16 +185,16 @@ export function HeroSection({ liveRepoCount }: HeroSectionProps) {
 
               <a
                 href="#contact"
-                className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#194875] bg-[#06172c]/80 px-5 py-2.5 text-sm font-medium text-[#d7eef8] transition-colors hover:border-cyan-400/60 hover:text-cyan-200"
+                className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#194875] bg-[#06172c]/80 px-5 py-2.5 text-sm font-medium text-[#d7eef8] transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:text-cyan-200"
               >
-                Request a Build from 1,000 ETB
+                Request a Build from 3,000 ETB
                 <ArrowDownRight className="h-4 w-4 text-cyan-400" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right column: Animated Logo Image + Looping Python Dictionary Code Showcase */}
-          <div className="flex flex-col lg:col-span-6">
+          <ScrollReveal variant="right" delay={120} className="flex flex-col lg:col-span-6">
             <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#194e7d] bg-[#051122]/92 shadow-[0_24px_60px_rgba(2,10,16,0.65)] backdrop-blur-sm">
               {/* Top subtle scan shimmer bar */}
               <div
@@ -284,11 +285,12 @@ export function HeroSection({ liveRepoCount }: HeroSectionProps) {
                 <span className="text-[#5d869c]">Python 3.12</span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Full-width 4-column animated fast-counting stats strip */}
-        <div className="mt-12 grid grid-cols-2 divide-y divide-[#13365a] rounded-2xl border border-[#13365a] bg-[#061324]/75 backdrop-blur-sm md:grid-cols-4 md:divide-x md:divide-y-0">
+        <ScrollReveal variant="up" delay={160}>
+          <div className="mt-12 grid grid-cols-2 divide-y divide-[#13365a] rounded-2xl border border-[#13365a] bg-[#061324]/75 backdrop-blur-sm md:grid-cols-4 md:divide-x md:divide-y-0">
           <div className="p-6">
             <p className="font-display text-3xl font-bold tracking-tight text-cyan-300 sm:text-4xl">
               <AnimatedCounter target={shippedTarget} suffix="+" duration={850} />
@@ -315,12 +317,13 @@ export function HeroSection({ liveRepoCount }: HeroSectionProps) {
 
           <div className="p-6">
             <p className="font-display text-3xl font-bold tracking-tight text-cyan-300 sm:text-4xl">
-              <AnimatedCounter target={1000} suffix=" ETB" duration={950} />
+              <AnimatedCounter target={3000} suffix=" ETB" duration={950} />
             </p>
             <p className="mt-1.5 text-sm font-medium text-[#d8eef8]">Starting Rate</p>
             <p className="mt-0.5 text-xs text-[#7ea6ba]">Web &amp; app development</p>
           </div>
         </div>
+        </ScrollReveal>
       </div>
 
       {/* Subtle animated marquee ribbon divider */}

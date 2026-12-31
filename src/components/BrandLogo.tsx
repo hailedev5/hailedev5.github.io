@@ -53,8 +53,33 @@ export function BrandLogo({
         </svg>
       )}
 
+      {/* Secondary counter-rotating micro orbital ring */}
+      {showOrbit && animated && (
+        <svg
+          viewBox="0 0 100 100"
+          className="animate-orbit-reverse pointer-events-none absolute -inset-[2px] h-[calc(100%+4px)] w-[calc(100%+4px)] opacity-75"
+          fill="none"
+        >
+          <circle
+            cx="50"
+            cy="50"
+            r="47"
+            stroke="#67e8f9"
+            strokeOpacity="0.45"
+            strokeWidth="1.2"
+            strokeDasharray="10 26"
+            strokeLinecap="round"
+          />
+          <circle cx="4" cy="50" r="1.8" fill="#a5f3fc" />
+        </svg>
+      )}
+
       {/* Inner clipped logo container */}
-      <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-cyan-400/60 bg-[#040d1d] shadow-[inset_0_0_12px_rgba(34,211,238,0.2)] transition-transform duration-300 group-hover:scale-105">
+      <span
+        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-cyan-400/60 bg-[#040d1d] shadow-[inset_0_0_12px_rgba(34,211,238,0.2)] transition-transform duration-300 group-hover:scale-105 ${
+          animated ? 'logo-anim-emblem' : ''
+        }`}
+      >
         {!imgFailed ? (
           <img
             src={LOGO_IMAGE_PATH}
